@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Case Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="ri-text-formatting"></i>
+                        <h1>Case Converter</h1>
+                    </div>
+                    <nav class="tabs">
+                        <button class="tab-btn active" data-tab="converter">Converter</button>
+                        <button class="tab-btn" data-tab="docs">Documentation</button>
+                        <button class="tab-btn" data-tab="help">Help</button>
+                    </nav>
+                    <div class="header-actions">
+                        <button class="btn-icon" id="uploadTrigger" title="Upload File">
+                            <i class="ri-upload-line"></i>
+                        </button>
+                        <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                            <i class="ri-moon-line"></i>
+                        </button>
+                        <button class="btn-icon" id="keyboardHelp" title="Keyboard Shortcuts">
+                            <i class="ri-keyboard-line"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <input type="file" id="fileInput" multiple accept=".txt,.csv,.json" style="display: none;">
+
+            <!-- Converter Tab -->
+            <div class="tab-content active" data-content="converter">
+                <div class="container">
+                    <!-- Editor Section (Side by Side) -->
+                    <section class="editor-section">
+                        <div class="editor-grid">
+                            <!-- Input -->
+                            <div class="editor-card">
+                                <div class="editor-header">
+                                    <h2>Input</h2>
+                                    <div class="editor-actions">
+                                        <button class="btn-small" id="flipBtn" title="Flip Output to Input">
+                                            <i class="ri-arrow-left-right-line"></i>
+                                        </button>
+                                        <button class="btn-small" id="clearBtn" title="Clear Input">
+                                            <i class="ri-delete-bin-line"></i>
+                                        </button>
+                                        <button class="btn-small" id="pasteBtn" title="Paste">
+                                            <i class="ri-clipboard-line"></i>
+                                        </button>
+                                        <button class="btn-small" id="sampleBtn" title="Load Sample">
+                                            <i class="ri-file-text-line"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <textarea id="inputText" placeholder="Paste or type your text here..."></textarea>
+                                <div class="text-stats">
+                                    <span id="charCount">0 characters</span>
+                                    <span id="wordCount">0 words</span>
+                                    <span id="lineCount">0 lines</span>
+                                </div>
+                            </div>
+
+                            <!-- Output -->
+                            <div class="output-card">
+                                <div class="output-header">
+                                    <h2>Output</h2>
+                                    <div class="output-actions">
+                                        <button class="btn-small" id="flipOutputBtn" title="Flip to Input">
+                                            <i class="ri-arrow-left-line"></i>
+                                        </button>
+                                        <button class="btn-small btn-primary" id="copyBtn" title="Copy to Clipboard">
+                                            <i class="ri-clipboard-line"></i>
+                                            Copy
+                                        </button>
+                                        <button class="btn-small" id="downloadBtn" title="Download">
+                                            <i class="ri-download-line"></i>
+                                        </button>
+                                        <button class="btn-small" id="clearOutputBtn" title="Clear Output">
+                                            <i class="ri-delete-bin-line"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <textarea id="outputText" readonly placeholder="Converted text will appear here..."></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Conversion Options -->
+                    <section class="options-section">
+                        <div class="options-grid">
+                            <!-- Case Conversion -->
+                            <div class="option-card">
+                                <h3><i class="ri-text-formatting"></i> Case Conversion</h3>
+                                <div class="option-buttons">
+                                    <button class="option-btn" data-action="uppercase">UPPERCASE</button>
+                                    <button class="option-btn" data-action="lowercase">lowercase</button>
+                                    <button class="option-btn" data-action="titlecase">Title Case</button>
+                                    <button class="option-btn" data-action="sentencecase">Sentence case</button>
+                                    <button class="option-btn" data-action="camelcase">camelCase</button>
+                                    <button class="option-btn" data-action="pascalcase">PascalCase</button>
+                                    <button class="option-btn" data-action="snakecase">snake_case</button>
+                                    <button class="option-btn" data-action="kebabcase">kebab-case</button>
+                                    <button class="option-btn" data-action="constantcase">CONSTANT_CASE</button>
+                                    <button class="option-btn" data-action="dotcase">dot.case</button>
+                                    <button class="option-btn" data-action="pathcase">path/case</button>
+                                    <button class="option-btn" data-action="headercase">Header-Case</button>
+                                    <button class="option-btn" data-action="alternatingcase">aLtErNaTiNg CaSe</button>
+                                    <button class="option-btn" data-action="inversecase">iNVERSE cASE</button>
+                                    <button class="option-btn" data-action="spongebobcase">SpOnGeBoB cAsE</button>
+                                </div>
+                            </div>
+
+                            <!-- Text Processing -->
+                            <div class="option-card">
+                                <h3><i class="ri-tools-line"></i> Text Processing</h3>
+                                <div class="option-buttons">
+                                    <button class="option-btn" data-action="removespaces">Remove Extra Spaces</button>
+                                    <button class="option-btn" data-action="removelinebreaks">Remove Line Breaks</button>
+                                    <button class="option-btn" data-action="addlinenumbers">Add Line Numbers</button>
+                                    <button class="option-btn" data-action="reverse">Reverse Text</button>
+                                    <button class="option-btn" data-action="removespecial">Remove Special Chars</button>
+                                    <button class="option-btn" data-action="removeduplicates">Remove Duplicates</button>
+                                    <button class="option-btn" data-action="sortlines">Sort Lines A-Z</button>
+                                    <button class="option-btn" data-action="randomizelines">Randomize Lines</button>
+                                    <button class="option-btn" data-action="trim">Trim Whitespace</button>
+                                    <button class="option-btn" data-action="countwords">Count Words</button>
+                                    <button class="option-btn" data-action="addprefix">Add Prefix/Suffix</button>
+                                    <button class="option-btn" data-action="wraplines">Wrap Lines</button>
+                                </div>
+                            </div>
+
+                            <!-- Encoding/Decoding -->
+                            <div class="option-card">
+                                <h3><i class="ri-code-line"></i> Encoding/Decoding</h3>
+                                <div class="option-buttons">
+                                    <button class="option-btn" data-action="base64encode">Base64 Encode</button>
+                                    <button class="option-btn" data-action="base64decode">Base64 Decode</button>
+                                    <button class="option-btn" data-action="urlencode">URL Encode</button>
+                                    <button class="option-btn" data-action="urldecode">URL Decode</button>
+                                    <button class="option-btn" data-action="htmlencode">HTML Encode</button>
+                                    <button class="option-btn" data-action="htmldecode">HTML Decode</button>
+                                </div>
+                            </div>
+
+                            <!-- Extraction -->
+                            <div class="option-card">
+                                <h3><i class="ri-search-line"></i> Extract & Find</h3>
+                                <div class="option-buttons">
+                                    <button class="option-btn" data-action="extractemails">Extract Emails</button>
+                                    <button class="option-btn" data-action="extracturls">Extract URLs</button>
+                                    <button class="option-btn" data-action="extractnumbers">Extract Numbers</button>
+                                    <button class="option-btn" data-action="findreplace" data-toggle="modal">Find & Replace</button>
+                                    <button class="option-btn" data-action="wordfrequency">Word Frequency</button>
+                                    <button class="option-btn" data-action="generatestats">Generate Stats</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- History Section -->
+                    <section class="history-section">
+                        <div class="history-card">
+                            <div class="history-header">
+                                <h3><i class="ri-history-line"></i> Recent Conversions</h3>
+                                <button class="btn-small" id="clearHistoryBtn">Clear All</button>
+                            </div>
+                            <div class="history-list" id="historyList">
+                                <p class="history-empty">No conversions yet</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Documentation Tab -->
+            <div class="tab-content" data-content="docs">
+                <div class="container">
+                    <div class="docs-container">
+                        <h1>Complete Documentation</h1>
+
+                        <section class="docs-intro">
+                            <p class="docs-lead">Welcome to the Advanced Case Converter documentation. This tool provides powerful text transformation capabilities with an intuitive interface. Learn about all features below.</p>
+                        </section>
+
+                        <section class="docs-section">
+                            <h2>Getting Started</h2>
+                            <div class="docs-item">
+                                <h3>Basic Usage</h3>
+                                <p>Simply paste or type your text into the input area on the left, select any conversion option, and see the result instantly in the output area on the right.</p>
+                                <ul class="docs-list">
+                                    <li>Input your text in the left panel</li>
+                                    <li>Choose a conversion option from the categories below</li>
+                                    <li>View the result in the right panel</li>
+                                    <li>Copy, download, or flip the output back to input</li>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <section class="docs-section">
+                            <h2>Case Conversions</h2>
+                            <div class="docs-item">
+                                <h3>UPPERCASE</h3>
+                                <p>Converts all characters to uppercase letters.</p>
+                                <code>hello world → HELLO WORLD</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>lowercase</h3>
+                                <p>Converts all characters to lowercase letters.</p>
+                                <code>HELLO WORLD → hello world</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Title Case</h3>
+                                <p>Capitalizes the first letter of each word.</p>
+                                <code>hello world → Hello World</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Sentence case</h3>
+                                <p>Capitalizes only the first letter of the text.</p>
+                                <code>HELLO WORLD → Hello world</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>camelCase</h3>
+                                <p>Removes spaces and capitalizes the first letter of each word except the first.</p>
+                                <code>hello world → helloWorld</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>PascalCase</h3>
+                                <p>Removes spaces and capitalizes the first letter of every word.</p>
+                                <code>hello world → HelloWorld</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>snake_case</h3>
+                                <p>Replaces spaces with underscores and converts to lowercase.</p>
+                                <code>Hello World → hello_world</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>kebab-case</h3>
+                                <p>Replaces spaces with hyphens and converts to lowercase.</p>
+                                <code>Hello World → hello-world</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>CONSTANT_CASE</h3>
+                                <p>Replaces spaces with underscores and converts to uppercase.</p>
+                                <code>Hello World → HELLO_WORLD</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>aLtErNaTiNg CaSe</h3>
+                                <p>Alternates between lowercase and uppercase for each character.</p>
+                                <code>Hello World → hElLo wOrLd</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>iNVERSE cASE</h3>
+                                <p>Inverts the case of each character (uppercase becomes lowercase and vice versa).</p>
+                                <code>Hello World → hELLO wORLD</code>
+                            </div>
+                            <div class="docs-item">
+                                <h3>SpOnGeBoB cAsE</h3>
+                                <p>Randomly alternates case for a mocking effect.</p>
+                                <code>Hello World → HeLlO wOrLd</code>
+                            </div>
+                        </section>
+
+                        <section class="docs-section">
+                            <h2>Text Processing</h2>
+                            <div class="docs-item">
+                                <h3>Remove Extra Spaces</h3>
+                                <p>Removes extra whitespace between words.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Remove Line Breaks</h3>
+                                <p>Removes all line breaks and combines text into a single line.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Add Line Numbers</h3>
+                                <p>Adds sequential numbers to the beginning of each line.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Reverse Text</h3>
+                                <p>Reverses the entire text character by character.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Trim Whitespace</h3>
+                                <p>Removes leading and trailing whitespace from text.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Count Words</h3>
+                                <p>Provides detailed statistics about your text including word count, character count, and line count.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Wrap Lines</h3>
+                                <p>Wraps text lines at a specified width (default 80 characters).</p>
+                            </div>
+                        </section>
+
+                        <section class="docs-section">
+                            <h2>Features</h2>
+                            <div class="docs-item">
+                                <h3>Flip Output to Input</h3>
+                                <p>Use the flip button to move the output back to the input area for further processing. This allows you to chain multiple transformations together.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>History Tracking</h3>
+                                <p>All your conversions are automatically saved in the history panel. Click any history item to restore its output.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Auto-Save</h3>
+                                <p>Your work is automatically saved every 30 seconds to local storage, so you never lose your progress.</p>
+                            </div>
+                        </section>
+
+                        <section class="docs-section">
+                            <h2>Encoding & Decoding</h2>
+                            <div class="docs-item">
+                                <h3>Base64 Encode/Decode</h3>
+                                <p>Encodes or decodes text using Base64 encoding.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>URL Encode/Decode</h3>
+                                <p>Encodes or decodes text for use in URLs.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>HTML Encode/Decode</h3>
+                                <p>Encodes or decodes HTML special characters.</p>
+                            </div>
+                        </section>
+
+                        <section class="docs-section">
+                            <h2>Extraction Tools</h2>
+                            <div class="docs-item">
+                                <h3>Extract Emails</h3>
+                                <p>Finds and extracts all email addresses from the text.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Extract URLs</h3>
+                                <p>Finds and extracts all web URLs from the text.</p>
+                            </div>
+                            <div class="docs-item">
+                                <h3>Extract Numbers</h3>
+                                <p>Finds and extracts all numeric values from the text.</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Tab -->
+            <div class="tab-content" data-content="help">
+                <div class="container">
+                    <div class="help-container">
+                        <h1>Help & Keyboard Shortcuts</h1>
+
+                        <section class="help-section">
+                            <h2>Getting Started</h2>
+                            <p>The Case Converter is a powerful tool for transforming text in various ways. Simply paste or type your text in the input area, choose a conversion option, and instantly see the result in the output area.</p>
+                        </section>
+
+                        <section class="help-section">
+                            <h2>Keyboard Shortcuts</h2>
+                            <div class="shortcuts-grid">
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl/Cmd</kbd> + <kbd>Enter</kbd>
+                                    <span>Copy output to clipboard</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl/Cmd</kbd> + <kbd>L</kbd>
+                                    <span>Clear input</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl/Cmd</kbd> + <kbd>U</kbd>
+                                    <span>Convert to UPPERCASE</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl/Cmd</kbd> + <kbd>S</kbd>
+                                    <span>Download output as file</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl/Cmd</kbd> + <kbd>F</kbd>
+                                    <span>Open Find & Replace</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl/Cmd</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd>
+                                    <span>Toggle theme</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Alt</kbd> + <kbd>1</kbd>
+                                    <span>Convert to camelCase</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Alt</kbd> + <kbd>2</kbd>
+                                    <span>Convert to PascalCase</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Alt</kbd> + <kbd>3</kbd>
+                                    <span>Convert to snake_case</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Alt</kbd> + <kbd>4</kbd>
+                                    <span>Convert to kebab-case</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Esc</kbd>
+                                    <span>Close modals</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="help-section">
+                            <h2>File Upload</h2>
+                            <p>Click the upload icon in the header to select text files (.txt, .csv, .json) from your computer. You can also drag and drop files anywhere on the converter tab.</p>
+                        </section>
+
+                        <section class="help-section">
+                            <h2>Tips & Tricks</h2>
+                            <ul>
+                                <li>Use the Copy button or Ctrl/Cmd+Enter to quickly copy the output</li>
+                                <li>The history section keeps track of your recent conversions</li>
+                                <li>Click any history item to restore that output</li>
+                                <li>Your work is automatically saved every 30 seconds</li>
+                                <li>Switch between light and dark themes for comfortable viewing</li>
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Keyboard Shortcuts Modal -->
+        <div class="modal" id="keyboardModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Keyboard Shortcuts</h3>
+                    <button class="modal-close" id="keyboardModalClose">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="shortcuts-list">
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd> + <kbd>Enter</kbd></div>
+                            <div class="shortcut-desc">Copy output to clipboard</div>
+                        </div>
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd> + <kbd>L</kbd></div>
+                            <div class="shortcut-desc">Clear input</div>
+                        </div>
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd> + <kbd>U</kbd></div>
+                            <div class="shortcut-desc">Convert to UPPERCASE</div>
+                        </div>
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd> + <kbd>S</kbd></div>
+                            <div class="shortcut-desc">Download output</div>
+                        </div>
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd> + <kbd>F</kbd></div>
+                            <div class="shortcut-desc">Find & Replace</div>
+                        </div>
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys"><kbd>Alt</kbd> + <kbd>1-4</kbd></div>
+                            <div class="shortcut-desc">Quick case conversions</div>
+                        </div>
+                        <div class="shortcut-row">
+                            <div class="shortcut-keys"><kbd>Esc</kbd></div>
+                            <div class="shortcut-desc">Close modals</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Find & Replace -->
+        <div class="modal" id="findReplaceModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Find & Replace</h3>
+                    <button class="modal-close" id="modalClose">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="findText">Find:</label>
+                        <input type="text" id="findText" placeholder="Enter text to find">
+                    </div>
+                    <div class="form-group">
+                        <label for="replaceText">Replace with:</label>
+                        <input type="text" id="replaceText" placeholder="Enter replacement text">
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="caseSensitive">
+                            Case sensitive
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" id="globalReplace">
+                            Replace all occurrences
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn" id="replaceBtn">Replace</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
